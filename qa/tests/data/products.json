@@ -1,0 +1,83 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Laptop Pro 15",
+      "description": "15-inch high performance laptop",
+      "price": 1499.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 2,
+      "name": "Wireless Mouse",
+      "description": "Bluetooth ergonomic mouse",
+      "price": 29.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 3,
+      "name": "Mechanical Keyboard",
+      "description": "RGB mechanical keyboard",
+      "price": 89.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 4,
+      "name": "GameBoy",
+      "description": "Portable gaming device",
+      "price": 450.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 5,
+      "name": "27-inch Monitor",
+      "description": "4K UHD monitor",
+      "price": 299.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 6,
+      "name": "USB-C Dock",
+      "description": "Multi-port docking station",
+      "price": 79.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 7,
+      "name": "Noise Cancelling Headphones",
+      "description": "Over-ear wireless headphones",
+      "price": 199.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 8,
+      "name": "Webcam HD",
+      "description": "1080p USB webcam",
+      "price": 59.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 9,
+      "name": "Portable SSD 1TB",
+      "description": "External solid-state drive",
+      "price": 129.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 10,
+      "name": "Gaming Chair",
+      "description": "Adjustable ergonomic chair",
+      "price": 249.99,
+      "status": "in-stock"
+    },
+    {
+      "id": 11,
+      "name": "Desk Lamp",
+      "description": "LED desk lamp with dimmer",
+      "price": 39.99,
+      "status": "in-stock"
+    }
+  ],
+  "product_search_string": ["gam", "pOrT", "DESK", "cHAIR", "LAp"],
+  "invalid_product_search_string": "xxx"
+}

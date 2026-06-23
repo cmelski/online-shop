@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shipping</title>
+</head>
+<body>
+
+<h1>Shipping Information</h1>
+
+<form id="shippingForm">
+
+    <p>
+        <input type="text" id="name" placeholder="Full Name" required>
+    </p>
+
+    <p>
+        <input type="text" id="address" placeholder="Address" required>
+    </p>
+
+    <p>
+        <input type="text" id="city" placeholder="City" required>
+    </p>
+
+    <p>
+        <input type="text" id="postalCode" placeholder="Postal Code" required>
+    </p>
+
+    <button type="submit">
+        Continue To Payment
+    </button>
+
+</form>
+
+<script>
+
+document
+.getElementById("shippingForm")
+.addEventListener("submit", saveShipping);
+
+async function saveShipping(e) {
+
+    e.preventDefault();
+
+    const payload = {
+        name: document.getElementById("name").value,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        postalCode: document.getElementById("postalCode").value
+    };
+
+    await fetch("/api/shipping", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(payload)
+    });
+
+    window.location.href = "payment.html";
+}
+
+</script>
+
+</body>
+</html>
