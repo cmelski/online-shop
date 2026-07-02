@@ -62,4 +62,6 @@ def create_table():
                         """)
 
 
+
+
         print("✅ Tables created successfully!")

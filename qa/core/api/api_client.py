@@ -36,6 +36,8 @@ class APIClient:
                 )
                 response = requests.request(method, self.base_url+endpoint, **kwargs)
 
+
+
                 # If status is in 400s (client error), do NOT retry — fail immediately
                 if 400 <= response.status_code < 500:
                     logger.error(f"[Attempt {attempt}] Client error {response.status_code} — not retrying.")

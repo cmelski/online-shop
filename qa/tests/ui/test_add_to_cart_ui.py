@@ -2,7 +2,6 @@ import pytest
 
 from qa.business_logic.flows.search_product_flow import SearchProductFlow
 from qa.business_logic.flows.add_to_cart_flow import AddToCartFlow
-from qa.business_logic.pages.product_page import ProductPage
 from qa.core.utils.logging_utils import get_logger
 
 logger = get_logger(__name__)

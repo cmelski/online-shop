@@ -4,6 +4,7 @@ import uuid
 from pathlib import Path
 import logging
 
+from qa.business_logic.api.cart_api import CartAPI
 from qa.business_logic.api.product_api import ProductAPI
 from qa.core.api.api_client import APIClient
 
@@ -321,9 +322,15 @@ def api_client(request, load_env_config):
 
 @pytest.fixture()
 def product_api_client(api_client, load_env_config):
-    product_api_endpoints = load_env_config['api']['product']
-    product_api_client = ProductAPI(api_client=api_client, endpoints=product_api_endpoints)
+    product_api_details = load_env_config['api']['product']
+    product_api_client = ProductAPI(api_client=api_client, api_details=product_api_details)
     return product_api_client
+
+@pytest.fixture()
+def cart_api_client(api_client, load_env_config):
+    cart_api_details = load_env_config['api']['cart']
+    cart_api_client = CartAPI(api_client=api_client, api_details=cart_api_details)
+    return cart_api_client
 
 @pytest.fixture()
 def load_products():

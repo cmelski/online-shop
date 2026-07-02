@@ -1,32 +1,41 @@
-
 {
   "environment": "test",
-
   "api": {
     "product": {
-      "search_products_endpoint": "api/products",
-      "add_to_cart_endpoint": "api/cart",
-      "timeout": 30
+      "search_products_endpoint": {
+        "path": "api/products",
+        "method": "GET",
+        "timeout": 30,
+        "expected_status_code": 200,
+        "expected_response_time": 0.05
+      }
+    },
+    "cart": {
+      "add_to_cart_endpoint": {
+        "path": "api/cart",
+        "method": "POST",
+        "timeout": 30,
+        "expected_status_code": 200,
+        "expected_response_time": 0.05
+      }
     }
   },
-
   "ui": {
     "base_url": "http://127.0.0.1:5002/"
   },
-
   "database": {
-    "reset_tables": ["product", "cart_items"]
+    "reset_tables": [
+      "product",
+      "cart_items"
+    ]
   },
-
   "auth": {
     "token": "your-api-token"
   },
-
   "browser": {
     "type": "chromium",
     "headless": true
   },
-
   "feature_flags": {
     "enable_email_notifications": true
   }

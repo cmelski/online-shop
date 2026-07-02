@@ -131,9 +131,50 @@ def add_to_cart():
         "cartCount": cart_count
     })
 
+from flask import jsonify
+
+
+@app.route("/api/cart", methods=["GET"])
+def get_cart():
+    cur = db_connect.cursor
+
+    cur.execute("""
+        SELECT
+            c.id,
+            p.product_id,
+            p.product_name,
+            p.product_price,
+            c.quantity
+        FROM cart_items c
+        JOIN product p
+            ON c.product_id = p.product_id
+    """)
+
+    rows = cur.fetchall()
+
+    cur.close()
+
+    cart = []
+
+    for row in rows:
+
+        cart.append({
+            "id": row[0],
+            "productId": row[1],
+            "name": row[2],
+            "price": float(row[3]),
+            "quantity": row[4]
+        })
+
+    return jsonify(cart)
+
 @app.route('/')
 def home():
     return render_template("index.html")
+
+@app.route('/cart')
+def cart():
+    return render_template("cart.html")
 
 
 if __name__ == "__main__":
